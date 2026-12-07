@@ -8,7 +8,7 @@ const ContactSection = () => {
         <div className="mb-12">
           <span className="text-pink-500 font-medium text-sm uppercase tracking-wider">Get In Touch</span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-2 mb-6">
-            Let's Work Together
+            Let's Work Together!
           </h2>
           <p className="text-base text-gray-600 max-w-2xl mx-auto">
             I'm actively seeking internship opportunities to apply my skills and grow as a developer.

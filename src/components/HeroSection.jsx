@@ -1,86 +1,59 @@
-import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { Github, Linkedin, Mail, Heart } from 'lucide-react';
 import profilePic from '../assets/profile.jpg';
 
 const HeroSection = ({ scrollToSection }) => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
   const [displayText, setDisplayText] = useState('');
   const fullText = "Hi, I'm Yu Xuan";
 
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
     <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
-      {/* Floating elements that follow mouse */}
-      <div 
-        className="absolute w-64 h-64 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"
-        style={{
-          transform: `translate(${mousePosition.x * 0.02}px, ${mousePosition.y * 0.02}px)`
-        }}
-      ></div>
-      <div 
-        className="absolute w-64 h-64 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000"
-        style={{
-          transform: `translate(${mousePosition.x * -0.015}px, ${mousePosition.y * 0.015}px)`
-        }}
-      ></div>
-      <div 
-        className="absolute w-64 h-64 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-4000"
-        style={{
-          transform: `translate(${mousePosition.x * 0.01}px, ${mousePosition.y * -0.01}px)`
-        }}
-      ></div>
+      <div className="hero-aura hero-aura-one" aria-hidden="true"></div>
+      <div className="hero-aura hero-aura-two" aria-hidden="true"></div>
+      <div className="hero-aura hero-aura-three" aria-hidden="true"></div>
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
-        {/* Profile Picture with sparkles and pulsing ring */}
+        {/* Profile picture with scrapbook-style motion */}
         <div className="mb-8 relative">
           <div 
-            className="relative w-40 h-40 mx-auto mb-6 cursor-pointer"
+            className="profile-photo-interaction relative w-48 h-64 md:w-56 md:h-72 mx-auto mb-6 cursor-pointer"
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
           >
-            {/* Single border */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-pink-500"></div>
-            
-            {/* Pulsing ring on hover */}
-            {isHovering && (
-              <div className="absolute inset-0 rounded-full border-4 border-pink-300 animate-ping-slow"></div>
-            )}
-            
-            {/* Image container */}
-            <div className="absolute inset-2 rounded-full bg-white p-1 shadow-2xl">
-              <div className="w-full h-full rounded-full bg-gray-200 overflow-hidden relative">
+            <div className="profile-polaroid-frame">
+              <div className="profile-polaroid-photo">
                 <img 
                   src={profilePic} 
                   alt="Yu Xuan" 
-                  className="w-full h-full object-cover"
+                  className="profile-polaroid-image"
                   onError={(e) => {
                     e.target.style.display = 'none';
                     e.target.parentElement.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-pink-400 to-purple-400"><span class="text-white text-4xl font-bold">YX</span></div>';
                   }}
                 />
               </div>
+              <p className="profile-polaroid-caption">Hello!</p>
             </div>
 
-            {/* Sparkle effects on hover */}
+            {/* Scrapbook sticker effects on hover */}
             {isHovering && (
               <>
-                <Sparkles className="absolute -top-2 -right-2 text-pink-500 animate-pulse" size={20} />
-                <Sparkles className="absolute -bottom-2 -left-2 text-purple-500 animate-pulse animation-delay-200" size={20} />
+                <Heart
+                  className="profile-sticker profile-sticker-heart"
+                  size={20}
+                  fill="currentColor"
+                  aria-hidden="true"
+                />
+                <span className="profile-sticker profile-sticker-tape" aria-hidden="true"></span>
+                <span className="profile-sticker profile-sticker-dot" aria-hidden="true"></span>
               </>
             )}
           </div>
         </div>
         
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 text-gray-900">
-          Hi, I'm <span className="text-pink-500">Yu Xuan</span>
+        <h1 className="hero-title text-5xl md:text-7xl mb-6 text-gray-900">
+          Hi, I'm <span className="text-pink-500">Yu Xuan</span>.
         </h1>
         
         <p className="text-xl md:text-2xl text-gray-600 mb-4 animate-fade-in">
@@ -88,7 +61,7 @@ const HeroSection = ({ scrollToSection }) => {
         </p>
         
         <p className="text-lg text-gray-500 max-w-2xl mx-auto mb-12 animate-fade-in-delay">
-          I build clean, functional applications with thoughtful and functional design.
+          I build thoughtful, reliable applications with clean, user-focused design.
           <br />
         </p>
         
@@ -123,52 +96,6 @@ const HeroSection = ({ scrollToSection }) => {
         </button>
       </div>
 
-      <style jsx>{`
-        @keyframes blob {
-          0%, 100% { transform: translate(0px, 0px) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-        .animate-blob {
-          animation: blob 7s infinite;
-        }
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-        .animation-delay-4000 {
-          animation-delay: 4s;
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-          animation: fadeIn 0.8s ease-out 0.2s both;
-        }
-        .animate-fade-in-delay {
-          animation: fadeIn 0.8s ease-out 0.4s both;
-        }
-        .animate-fade-in-delay-2 {
-          animation: fadeIn 0.8s ease-out 0.6s both;
-        }
-        .animate-bounce-slow {
-          animation: bounce 3s infinite;
-        }
-        @keyframes bounce {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-        @keyframes ping-slow {
-          0% { transform: scale(1); opacity: 1; }
-          100% { transform: scale(1.5); opacity: 0; }
-        }
-        .animate-ping-slow {
-          animation: ping-slow 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-        }
-        .animation-delay-200 {
-          animation-delay: 0.2s;
-        }
-      `}</style>
     </section>
   );
 };

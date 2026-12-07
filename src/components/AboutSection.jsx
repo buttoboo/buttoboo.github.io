@@ -90,19 +90,19 @@ const AboutSection = () => {
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
-            <div className="p-4 bg-gray-50 rounded-xl hover:bg-pink-50 transition-colors cursor-default group">
+            <div className="p-4 bg-white border border-gray-200 rounded-xl hover:border-pink-500 transition-colors cursor-default group">
               <Phone className="text-pink-500 mb-2 group-hover:scale-110 transition-transform" size={24} />
               <p className="text-xs text-gray-500 mb-1">Phone</p>
               <p className="text-gray-900 font-medium">98379330</p>
             </div>
             
-            <div className="p-4 bg-gray-50 rounded-xl hover:bg-pink-50 transition-colors cursor-default group">
+            <div className="p-4 bg-white border border-gray-200 rounded-xl hover:border-pink-500 transition-colors cursor-default group">
               <Mail className="text-pink-500 mb-2 group-hover:scale-110 transition-transform" size={24} />
               <p className="text-xs text-gray-500 mb-1">Email</p>
               <p className="text-gray-900 font-medium text-sm">nicoleleeyuxuan@gmail.com</p>
             </div>
             
-            <div className="p-4 bg-gray-50 rounded-xl hover:bg-pink-50 transition-colors cursor-default group">
+            <div className="p-4 bg-white border border-gray-200 rounded-xl hover:border-pink-500 transition-colors cursor-default group">
               <Heart className="text-pink-500 mb-2 group-hover:scale-110 transition-transform" size={24} />
               <p className="text-xs text-gray-500 mb-1">Status</p>
               <p className="text-gray-900 font-medium">Open to opportunities</p>

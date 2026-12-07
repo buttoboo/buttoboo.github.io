@@ -11,7 +11,7 @@ const Footer = () => (
           </div>
           <div>
             <p className="font-semibold">Lee Yu Xuan</p>
-            <p className="text-gray-400 text-sm">Software Engineer</p>
+            <p className="text-gray-400 text-sm">Software Engineering Student</p>
           </div>
         </div>
         

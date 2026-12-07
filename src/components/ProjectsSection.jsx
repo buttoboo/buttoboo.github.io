@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState('next');
+  const [activeCategory, setActiveCategory] = useState('school');
 
   const projects = [
     {
@@ -231,10 +234,19 @@ const ProjectsSection = () => {
         github: null
     }
   ];
+  const categorizedProjects = projects.map((project) => ({
+    ...project,
+    category: project.category || 'school'
+  }));
+  const categories = ['school', 'work', 'personal'];
+  const filteredProjects = categorizedProjects.filter(
+    (project) => project.category === activeCategory
+  );
 
   const openModal = (project) => {
     setSelectedProject(project);
     setCurrentImageIndex(0);
+    setSlideDirection('next');
     document.body.style.overflow = 'hidden';
   };
 
@@ -246,12 +258,14 @@ const ProjectsSection = () => {
 
   const nextImage = () => {
     if (selectedProject && selectedProject.images.length > 0) {
+      setSlideDirection('next');
       setCurrentImageIndex((prev) => (prev + 1) % selectedProject.images.length);
     }
   };
 
   const prevImage = () => {
     if (selectedProject && selectedProject.images.length > 0) {
+      setSlideDirection('previous');
       setCurrentImageIndex((prev) => (prev - 1 + selectedProject.images.length) % selectedProject.images.length);
     }
   };
@@ -263,6 +277,12 @@ const ProjectsSection = () => {
     return '💻';
   };
 
+  const getImageCaption = (imagePath) => {
+    const imageName = imagePath.split('/').pop() || '';
+    const caption = imageName.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+    return caption.replace(/\b\w/g, (character) => character.toUpperCase());
+  };
+
   return (
     <section id="projects" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
@@ -271,84 +291,146 @@ const ProjectsSection = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Featured Projects</h2>
           <p className="text-gray-600 mt-4">Click on any project to see more details</p>
         </div>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              onClick={() => openModal(project)}
-              className="group bg-white rounded-2xl border-2 border-gray-200 p-6 cursor-pointer hover:border-pink-500 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+
+        <div className="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Project categories">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === category}
+              onClick={() => setActiveCategory(category)}
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold uppercase tracking-wider transition-all ${
+                activeCategory === category
+                  ? 'bg-pink-500 text-white shadow-md'
+                  : 'bg-pink-50 text-gray-700 border border-pink-200 hover:border-pink-500 hover:text-pink-600'
+              }`}
             >
-              <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-pink-500 transition-colors">
-                {project.title}
-              </h3>
-              <p className="text-gray-600 text-sm mb-4">{project.shortDesc}</p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag, idx) => (
-                  <span key={idx} className="px-3 py-1 bg-pink-50 text-pink-600 rounded-lg text-xs font-medium border border-pink-200">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-4 flex items-center gap-2 text-pink-500 opacity-0 group-hover:opacity-100 transition-opacity text-sm font-medium">
-                <span>View Details</span>
-                <ExternalLink size={16} />
-              </div>
-            </div>
+              {category}
+            </button>
           ))}
         </div>
+        
+        {filteredProjects.length > 0 ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProjects.map((project) => (
+              <div
+                key={project.id}
+                onClick={() => openModal(project)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openModal(project);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`View details for ${project.title}`}
+                className="group bg-white rounded-2xl border-2 border-gray-200 p-6 cursor-pointer hover:border-pink-500 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
+              >
+                <div className="project-polaroid-card">
+                  <img
+                    src={project.images[0]}
+                    alt={`${project.title}: ${getImageCaption(project.images[0])}`}
+                    loading="lazy"
+                  />
+                </div>
+                <h3 className="text-xl font-medium text-gray-900 mb-2 group-hover:text-pink-500 transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-gray-600 text-sm mb-4">{project.shortDesc}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag, idx) => (
+                    <span key={idx} className="px-3 py-1 bg-pink-50 text-pink-600 rounded-lg text-xs font-medium border border-pink-200">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-4 flex items-center gap-2 text-pink-500 opacity-0 group-hover:opacity-100 transition-opacity text-sm font-medium">
+                  <span>View Details</span>
+                  <ExternalLink size={16} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border-2 border-dashed border-pink-200 bg-pink-50 px-6 py-12 text-center">
+            <p className="text-gray-700 font-medium">No {activeCategory} projects to show yet.</p>
+          </div>
+        )}
       </div>
 
-      {selectedProject && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4" onClick={closeModal}>
-          <div className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      {selectedProject && createPortal(
+        <div className="project-modal-backdrop" onClick={closeModal}>
+          <div
+            className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-center justify-between rounded-t-3xl z-10">
               <div>
-                <h2 className="text-3xl font-bold text-gray-900">{selectedProject.title}</h2>
+                <h2 id="project-modal-title" className="text-3xl font-bold text-gray-900">{selectedProject.title}</h2>
                 <p className="text-gray-600 mt-1">{selectedProject.shortDesc}</p>
               </div>
-              <button onClick={closeModal} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+              <button onClick={closeModal} aria-label="Close project details" className="p-2 hover:bg-gray-100 rounded-full transition-colors">
                 <X size={24} className="text-gray-600" />
               </button>
             </div>
 
             <div className="p-6">
               {selectedProject.images.length > 0 ? (
-                <div className="relative w-full h-96 bg-white rounded-2xl mb-6 overflow-hidden group border border-gray-200">
-                  <img 
-                    src={selectedProject.images[currentImageIndex]}
-                    alt={selectedProject.title}
-                    className="w-full h-full object-contain"
-                  />
-                  
-                  {selectedProject.images.length > 1 && (
-                    <React.Fragment>
-                      <button
-                        onClick={prevImage}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full shadow-lg transition-all opacity-0 group-hover:opacity-100"
-                      >
-                        <ChevronLeft size={24} className="text-gray-800" />
-                      </button>
-                      <button
-                        onClick={nextImage}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full shadow-lg transition-all opacity-0 group-hover:opacity-100"
-                      >
-                        <ChevronRight size={24} className="text-gray-800" />
-                      </button>
-                      
-                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-                        {selectedProject.images.map((img, idx) => (
-                          <button
-                            key={idx}
-                            onClick={() => setCurrentImageIndex(idx)}
-                            className={`h-2 rounded-full transition-all ${
-                              idx === currentImageIndex ? 'bg-white w-8' : 'bg-white bg-opacity-50 w-2'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    </React.Fragment>
-                  )}
+                <div className="project-polaroid-gallery group">
+                  <div className="project-polaroid-photo-stage">
+                    <img
+                      key={`${selectedProject.id}-${currentImageIndex}`}
+                      src={selectedProject.images[currentImageIndex]}
+                      alt={`${selectedProject.title}: ${getImageCaption(selectedProject.images[currentImageIndex])}`}
+                      className={`project-polaroid-slide slide-${slideDirection}`}
+                    />
+
+                    {selectedProject.images.length > 1 && (
+                      <>
+                        <button
+                          onClick={prevImage}
+                          aria-label="View previous project image"
+                          className="project-gallery-arrow left-3"
+                        >
+                          <ChevronLeft size={24} className="text-gray-800" />
+                        </button>
+                        <button
+                          onClick={nextImage}
+                          aria-label="View next project image"
+                          className="project-gallery-arrow right-3"
+                        >
+                          <ChevronRight size={24} className="text-gray-800" />
+                        </button>
+
+                        <div className="project-gallery-dots">
+                          {selectedProject.images.map((img, idx) => (
+                            <button
+                              key={img}
+                              onClick={() => {
+                                if (idx === currentImageIndex) return;
+                                setSlideDirection(idx > currentImageIndex ? 'next' : 'previous');
+                                setCurrentImageIndex(idx);
+                              }}
+                              aria-label={`View project image ${idx + 1}`}
+                              aria-current={idx === currentImageIndex ? 'true' : undefined}
+                              className={`project-gallery-dot ${
+                                idx === currentImageIndex ? 'is-active' : ''
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  <div className="project-polaroid-caption">
+                    <span>{getImageCaption(selectedProject.images[currentImageIndex])}</span>
+                    <span>{currentImageIndex + 1} / {selectedProject.images.length}</span>
+                  </div>
                 </div>
               ) : (
                 <div className="w-full h-96 bg-gradient-to-br from-pink-100 via-purple-100 to-pink-100 rounded-2xl mb-6 flex items-center justify-center">
@@ -418,7 +500,8 @@ const ProjectsSection = () => {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );
