@@ -4,8 +4,6 @@ import profilePic from '../assets/profile.jpg';
 
 const HeroSection = ({ scrollToSection }) => {
   const [isHovering, setIsHovering] = useState(false);
-  const [displayText, setDisplayText] = useState('');
-  const fullText = "Hi, I'm Yu Xuan";
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
