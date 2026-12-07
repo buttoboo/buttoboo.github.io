@@ -1,9 +1,17 @@
 import React, { useState } from 'react';
-import { Github, Linkedin, Mail, Heart } from 'lucide-react';
+import { Github, Linkedin, Mail, Sparkles, Star } from 'lucide-react';
 import profilePic from '../assets/profile.jpg';
 
 const HeroSection = ({ scrollToSection }) => {
   const [isHovering, setIsHovering] = useState(false);
+  const [isSpinning, setIsSpinning] = useState(false);
+
+  const handleSpinKeyDown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setIsSpinning(true);
+    }
+  };
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
@@ -16,10 +24,18 @@ const HeroSection = ({ scrollToSection }) => {
         <div className="mb-8 relative">
           <div 
             className="profile-photo-interaction relative w-48 h-64 md:w-56 md:h-72 mx-auto mb-6 cursor-pointer"
+            role="button"
+            tabIndex={0}
+            aria-label="Spin the profile Polaroid"
+            onClick={() => setIsSpinning(true)}
+            onKeyDown={handleSpinKeyDown}
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
           >
-            <div className="profile-polaroid-frame">
+            <div
+              className={`profile-polaroid-frame${isSpinning ? ' is-spinning' : ''}`}
+              onAnimationEnd={() => setIsSpinning(false)}
+            >
               <div className="profile-polaroid-photo">
                 <img 
                   src={profilePic} 
@@ -31,20 +47,30 @@ const HeroSection = ({ scrollToSection }) => {
                   }}
                 />
               </div>
-              <p className="profile-polaroid-caption">Curiosity into code.</p>
+              <p className="profile-polaroid-caption">
+                <span className="profile-polaroid-caption-copy">
+                  <span className="profile-polaroid-quote profile-polaroid-quote-open">“</span>
+                  Curiosity into code.
+                  <span className="profile-polaroid-quote profile-polaroid-quote-close">”</span>
+                </span>
+              </p>
             </div>
 
-            {/* Scrapbook sticker effects on hover */}
+            {/* Doodle effects on hover */}
             {isHovering && (
               <>
-                <Heart
-                  className="profile-sticker profile-sticker-heart"
-                  size={20}
-                  fill="currentColor"
+                <Sparkles
+                  className="profile-sticker profile-sticker-sparkles"
+                  size={24}
+                  strokeWidth={1.6}
                   aria-hidden="true"
                 />
-                <span className="profile-sticker profile-sticker-tape" aria-hidden="true"></span>
-                <span className="profile-sticker profile-sticker-dot" aria-hidden="true"></span>
+                <Star
+                  className="profile-sticker profile-sticker-star"
+                  size={16}
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
               </>
             )}
           </div>

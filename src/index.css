@@ -32,16 +32,17 @@ h2.font-bold,
 
 :root {
   color-scheme: light;
-  --paper: #fffdf9;
+  --paper: #ffffff;
   --paper-edge: #dfcfc2;
   --brown: #4b342e;
   --brown-mid: #665148;
   --brown-muted: #806d64;
   --kraft: #c9a477;
+  --pink-accent: #f2a8b7;
 }
 
 body {
-  background-color: #f5eee7;
+  background-color: #f8f3ee;
   color: var(--brown);
 }
 
@@ -63,18 +64,18 @@ button:focus-visible,
 }
 
 .min-h-screen.bg-white {
-  background-color: #fff5ee;
+  background-color: #fff9f5;
   background-image: radial-gradient(circle, rgba(198, 94, 112, 0.23) 1px, transparent 1.5px);
   background-size: 26px 26px;
 }
 
 .bg-gray-50 {
-  background-color: #f5eee7;
+  background-color: #f8f3ee;
 }
 
 #skills.bg-gray-50,
 #education.bg-gray-50 {
-  background-color: rgba(255, 250, 243, 0.84);
+  background-color: rgba(255, 253, 249, 0.88);
   background-image:
     linear-gradient(rgba(128, 93, 73, 0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(128, 93, 73, 0.07) 1px, transparent 1px);
@@ -82,11 +83,11 @@ button:focus-visible,
 }
 
 .bg-gray-100 {
-  background-color: #ece2d8;
+  background-color: #f1ebe6;
 }
 
 .bg-gray-200 {
-  background-color: #ded1c5;
+  background-color: #e6ddd5;
 }
 
 .bg-gray-900 {
@@ -111,7 +112,7 @@ button:focus-visible,
 
 .bg-pink-400,
 .bg-pink-500 {
-  background-color: #f2a8b7;
+  background-color: var(--pink-accent);
 }
 
 .bg-pink-600 {
@@ -163,11 +164,11 @@ button:focus-visible,
 }
 
 .hover\:bg-gray-50:hover {
-  background-color: #f0e5db;
+  background-color: #f4ede7;
 }
 
 .hover\:bg-gray-100:hover {
-  background-color: #e8dbcf;
+  background-color: #eee4dc;
 }
 
 .hover\:bg-pink-50:hover {
@@ -261,6 +262,7 @@ button:focus-visible,
 }
 
 .profile-photo-interaction {
+  perspective: 900px;
   animation: profile-photo-arrive 850ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -275,11 +277,21 @@ button:focus-visible,
   background: var(--paper);
   border: 1px solid var(--paper-edge);
   box-shadow: 0 7px 18px rgba(75, 52, 46, 0.17);
+  transform-style: preserve-3d;
   transition: transform 450ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.profile-polaroid-frame.is-spinning {
+  animation: profile-polaroid-spin 900ms cubic-bezier(0.25, 0.75, 0.3, 1);
 }
 
 .profile-photo-interaction:hover .profile-polaroid-frame {
   transform: translateY(-7px) rotate(1deg) scale(1.025);
+}
+
+@keyframes profile-polaroid-spin {
+  from { transform: rotateY(0deg) rotate(-2deg); }
+  to { transform: rotateY(360deg) rotate(-2deg); }
 }
 
 .profile-polaroid-photo {
@@ -312,9 +324,36 @@ button:focus-visible,
   padding: 7px 0 2px;
   color: var(--brown-muted);
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.15rem;
+  font-size: clamp(0.9rem, 4vw, 1.15rem);
   font-style: italic;
   font-weight: 500;
+  white-space: nowrap;
+}
+
+.profile-polaroid-caption-copy {
+  position: relative;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.profile-polaroid-quote {
+  position: absolute;
+  top: 50%;
+  font-size: 1.65em;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.profile-polaroid-quote-open {
+  left: -0.72em;
+}
+
+.profile-polaroid-quote-close {
+  right: -0.72em;
 }
 
 @keyframes profile-photo-arrive {
@@ -336,7 +375,7 @@ button:focus-visible,
   z-index: 9999;
   top: 0;
   left: 0;
-  color: #c65e70;
+  color: var(--pink-accent);
   opacity: 0;
   pointer-events: none;
   filter: drop-shadow(0 1px 1px rgba(75, 52, 46, 0.2));
@@ -357,51 +396,32 @@ button:focus-visible,
   pointer-events: none;
 }
 
-.profile-sticker-heart {
-  top: -10px;
-  right: -9px;
-  color: #c65e70;
-  animation: scrapbook-heart-pop 520ms cubic-bezier(0.2, 0.8, 0.25, 1) 80ms both;
+.profile-sticker-sparkles {
+  top: -12px;
+  right: -13px;
+  color: var(--pink-accent);
+  filter: drop-shadow(0 1px 1px rgba(75, 52, 46, 0.15));
+  animation: scrapbook-sparkle-pop 520ms cubic-bezier(0.2, 0.8, 0.25, 1) 80ms both;
 }
 
-.profile-sticker-tape {
-  top: -8px;
-  left: 22px;
-  width: 58px;
-  height: 18px;
-  border-radius: 2px;
-  background: rgba(201, 164, 119, 0.88);
-  box-shadow: 0 2px 5px rgba(75, 52, 46, 0.15);
-  animation: scrapbook-tape-pop 520ms cubic-bezier(0.2, 0.8, 0.25, 1) 180ms both;
+.profile-sticker-star {
+  bottom: 38px;
+  left: -12px;
+  color: var(--brown-mid);
+  filter: drop-shadow(0 1px 1px rgba(75, 52, 46, 0.15));
+  animation: scrapbook-star-pop 480ms cubic-bezier(0.2, 0.8, 0.25, 1) 160ms both;
 }
 
-.profile-sticker-dot {
-  right: -8px;
-  bottom: 45px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--kraft);
-  box-shadow: 0 0 0 3px rgba(201, 164, 119, 0.3);
-  animation: scrapbook-dot-pop 420ms cubic-bezier(0.2, 0.8, 0.25, 1) 280ms both;
+@keyframes scrapbook-sparkle-pop {
+  from { opacity: 0; transform: translateY(4px) rotate(-14deg) scale(0.55); }
+  70% { opacity: 1; transform: translateY(-2px) rotate(5deg) scale(1.12); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
 }
 
-@keyframes scrapbook-heart-pop {
-  from { opacity: 0; transform: translateY(5px) rotate(-18deg) scale(0.35); }
-  70% { opacity: 1; transform: translateY(-2px) rotate(19deg) scale(1.18); }
-  to { opacity: 1; transform: translateY(0) rotate(12deg) scale(1); }
-}
-
-@keyframes scrapbook-tape-pop {
-  from { opacity: 0; transform: translateY(-6px) rotate(-25deg) scaleX(0.45); }
-  70% { opacity: 1; transform: translateY(1px) rotate(-11deg) scaleX(1.08); }
-  to { opacity: 1; transform: translateY(0) rotate(-15deg) scaleX(1); }
-}
-
-@keyframes scrapbook-dot-pop {
-  from { opacity: 0; transform: scale(0.2); }
-  70% { opacity: 1; transform: scale(1.2); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes scrapbook-star-pop {
+  from { opacity: 0; transform: translateY(4px) rotate(-25deg) scale(0.45); }
+  70% { opacity: 1; transform: translateY(-2px) rotate(18deg) scale(1.15); }
+  to { opacity: 1; transform: translateY(0) rotate(8deg) scale(1); }
 }
 
 .skill-doodle-icon {
@@ -432,7 +452,7 @@ button:focus-visible,
   margin: 0 0.5rem 0 0;
   padding: 1.25rem 1.4rem 1.1rem;
   transform: rotate(2deg);
-  background: #f3e4ce;
+  background: #f5e8b5;
   border: 1px solid rgba(169, 126, 78, 0.3);
   box-shadow: 0 5px 12px rgba(75, 52, 46, 0.14);
   animation: learning-note-float 3.8s ease-in-out infinite alternate;
@@ -499,7 +519,7 @@ button:focus-visible,
   display: block;
   width: 100%;
   height: 148px;
-  background: #f5ebe1;
+  background: var(--paper);
   object-fit: contain;
 }
 
@@ -528,7 +548,7 @@ button:focus-visible,
   height: clamp(18rem, 55vw, 25rem);
   place-items: center;
   overflow: hidden;
-  background: #f5ebe1;
+  background: var(--paper);
 }
 
 .project-polaroid-slide {
@@ -606,7 +626,7 @@ button:focus-visible,
 
 .project-gallery-dot.is-active {
   width: 20px;
-  background: #f2a8b7;
+  background: var(--pink-accent);
 }
 
 @keyframes polaroid-slide-next {
@@ -691,9 +711,8 @@ button:focus-visible,
   .hero-aura-two,
   .hero-aura-three,
   .profile-photo-interaction,
-  .profile-sticker-heart,
-  .profile-sticker-tape,
-  .profile-sticker-dot,
+  .profile-sticker-sparkles,
+  .profile-sticker-star,
   .project-polaroid-slide,
   .learning-sticky-note,
   .animate-fade-in,
@@ -706,6 +725,10 @@ button:focus-visible,
   .profile-polaroid-frame,
   .profile-polaroid-image {
     transition: none;
+  }
+
+  .profile-polaroid-frame.is-spinning {
+    animation-duration: 1ms;
   }
 
   .profile-photo-interaction:hover .profile-polaroid-frame {
