@@ -32,7 +32,7 @@ h2.font-bold,
 
 :root {
   color-scheme: light;
-  --paper: #fffaf3;
+  --paper: #fffdf9;
   --paper-edge: #dfcfc2;
   --brown: #4b342e;
   --brown-mid: #665148;
@@ -54,7 +54,7 @@ a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 [role="tab"]:focus-visible {
-  outline: 2px solid #c6537f;
+  outline: 2px solid #c65e70;
   outline-offset: 3px;
 }
 
@@ -64,7 +64,7 @@ button:focus-visible,
 
 .min-h-screen.bg-white {
   background-color: #fff5ee;
-  background-image: radial-gradient(circle, rgba(198, 86, 126, 0.23) 1px, transparent 1.5px);
+  background-image: radial-gradient(circle, rgba(198, 94, 112, 0.23) 1px, transparent 1.5px);
   background-size: 26px 26px;
 }
 
@@ -94,28 +94,28 @@ button:focus-visible,
 }
 
 .bg-pink-50 {
-  background-color: #fff3f7;
+  background-color: #fff5f3;
 }
 
 .bg-pink-100 {
-  background-color: #ffe7f0;
+  background-color: #ffebe8;
 }
 
 .bg-pink-200 {
-  background-color: #ffd2e2;
+  background-color: #ffd9db;
 }
 
 .bg-pink-300 {
-  background-color: #f7b8d0;
+  background-color: #f5b7bd;
 }
 
 .bg-pink-400,
 .bg-pink-500 {
-  background-color: #f2a6c2;
+  background-color: #f2a8b7;
 }
 
 .bg-pink-600 {
-  background-color: #e88eae;
+  background-color: #e891a0;
 }
 
 .text-gray-900 {
@@ -144,7 +144,7 @@ button:focus-visible,
 
 .text-pink-500,
 .text-pink-600 {
-  color: #c6537f;
+  color: #c65e70;
 }
 
 .border-gray-100,
@@ -159,7 +159,7 @@ button:focus-visible,
 .border-pink-100,
 .border-pink-200,
 .border-pink-300 {
-  border-color: #edbfd0;
+  border-color: #ebc2c1;
 }
 
 .hover\:bg-gray-50:hover {
@@ -171,11 +171,11 @@ button:focus-visible,
 }
 
 .hover\:bg-pink-50:hover {
-  background-color: #ffe7f0;
+  background-color: #ffebe8;
 }
 
 .hover\:bg-pink-600:hover {
-  background-color: #e88eae;
+  background-color: #e891a0;
 }
 
 .hover\:bg-gray-800:hover {
@@ -201,7 +201,7 @@ button:focus-visible,
 .hero-aura-one {
   top: 5%;
   left: calc(50% - 20rem);
-  background: radial-gradient(ellipse, rgba(245, 161, 192, 0.34), rgba(245, 161, 192, 0) 72%);
+  background: radial-gradient(ellipse, rgba(245, 169, 174, 0.34), rgba(245, 169, 174, 0) 72%);
   animation: aura-drift-one 11s ease-in-out infinite alternate;
 }
 
@@ -336,7 +336,7 @@ button:focus-visible,
   z-index: 9999;
   top: 0;
   left: 0;
-  color: #c6537f;
+  color: #c65e70;
   opacity: 0;
   pointer-events: none;
   filter: drop-shadow(0 1px 1px rgba(75, 52, 46, 0.2));
@@ -360,7 +360,7 @@ button:focus-visible,
 .profile-sticker-heart {
   top: -10px;
   right: -9px;
-  color: #c6537f;
+  color: #c65e70;
   animation: scrapbook-heart-pop 520ms cubic-bezier(0.2, 0.8, 0.25, 1) 80ms both;
 }
 
@@ -411,7 +411,7 @@ button:focus-visible,
 }
 
 .skill-doodle-tone-0 {
-  color: #c6537f;
+  color: #c65e70;
 }
 
 .skill-doodle-tone-1 {
@@ -453,7 +453,7 @@ button:focus-visible,
 .learning-sticky-note-label {
   display: block;
   margin-bottom: 0.35rem;
-  color: #c6537f;
+  color: #c65e70;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -606,7 +606,7 @@ button:focus-visible,
 
 .project-gallery-dot.is-active {
   width: 20px;
-  background: #f2a6c2;
+  background: #f2a8b7;
 }
 
 @keyframes polaroid-slide-next {
@@ -668,7 +668,7 @@ button:focus-visible,
 .bg-white.rounded-2xl.border:not(.overflow-hidden):nth-child(even)::before,
 .bg-white.rounded-2xl.border-2:not(.overflow-hidden):nth-child(even)::before {
   transform: translateX(-50%) rotate(3deg);
-  background: linear-gradient(135deg, rgba(255, 226, 232, 0.96), rgba(226, 153, 171, 0.78));
+  background: linear-gradient(135deg, rgba(255, 230, 224, 0.96), rgba(226, 157, 150, 0.78));
 }
 
 .section-reveal-pending,

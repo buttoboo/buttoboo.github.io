@@ -31,7 +31,7 @@ const HeroSection = ({ scrollToSection }) => {
                   }}
                 />
               </div>
-              <p className="profile-polaroid-caption">Hello!</p>
+              <p className="profile-polaroid-caption">Curiosity into code.</p>
             </div>
 
             {/* Scrapbook sticker effects on hover */}
